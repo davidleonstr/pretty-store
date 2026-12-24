@@ -16,6 +16,8 @@ import { Photo } from '@/components/Photo';
 import { PickupMap } from '@/components/PickupMap';
 import { DetailSkeleton, Skeleton } from '@/components/Skeleton';
 import NotFound from './NotFound';
+import { useNoIndex } from '@/seo/useSeo';
+import { EVENTS, track } from '@/lib/analytics';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -67,6 +69,7 @@ function orderErrors(err) {
 export default function Checkout({ kind }) {
   const { slug } = useParams();
   const cart = useCart();
+  useNoIndex('Reservar para retiro');
 
   const boxQ = useAsync(() => (kind === 'caja' ? getBox(slug) : Promise.resolve(null)), [kind, slug]);
   const pickupsQ = useAsync(() => listPickups(), []);
@@ -118,7 +121,7 @@ export default function Checkout({ kind }) {
           Guarda tu código: con él puedes ver, modificar o cancelar tu reserva mientras siga pendiente.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link to={`/pedido/${done.code}`} className="btn btn-white">
+          <Link to="/pedido" state={{ codigo: done.code }} className="btn btn-white">
             Ver o modificar mi reserva
           </Link>
           <Link to="/" className="btn btn-deep">
@@ -201,6 +204,7 @@ export default function Checkout({ kind }) {
         nota: form.nota.trim(),
         totalCents: total,
       });
+      track(kind === 'caja' ? EVENTS.orderBox : EVENTS.orderProducts);
       if (kind === 'productos') cart.clear();
       setDone({
         code: res.code,
@@ -211,6 +215,7 @@ export default function Checkout({ kind }) {
       });
       window.scrollTo(0, 0);
     } catch (err) {
+      track(EVENTS.orderFailed);
       setErrors(orderErrors(err));
     } finally {
       setSending(false);

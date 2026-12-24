@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { useSeo, SITE_URL } from '@/seo/useSeo';
+import { staticMeta } from '@/seo/meta';
+import { EVENTS, track } from '@/lib/analytics';
 import { SearchX } from 'lucide-react';
 import { useAsync } from '@/lib/useAsync';
 import { listBoxes, listBoxTags } from '@/lib/api';
@@ -32,6 +35,17 @@ export default function Boxes() {
   const [tag, setTag] = useState('');
   const { loading, data, error } = useAsync(() => listBoxes({ q: texto, tag }), [texto, tag]);
   const tags = useAsync(() => listBoxTags(), []);
+
+  useSeo(
+    texto
+      ? { ...staticMeta('/cajas', SITE_URL), title: `Búsqueda: ${texto.replace(/-/g, ' ')} | Pretty Store`, noindex: true, jsonLd: [] }
+      : staticMeta('/cajas', SITE_URL),
+  );
+  // Solo depende de `data`: así se evalúa cuando llega una respuesta nueva, no con la anterior.
+  useEffect(() => {
+    if (!loading && texto && !tag && data?.length === 0) track(EVENTS.noResults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   return (
     <div className="space-y-6">

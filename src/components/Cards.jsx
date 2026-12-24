@@ -3,6 +3,7 @@ import { ArrowRight, Plus } from 'lucide-react';
 import { Photo } from './Photo';
 import { usd } from '@/lib/money';
 import { useCart } from '@/lib/CartContext';
+import { EVENTS } from '@/lib/analytics';
 
 export function BoxCard({ box }) {
   return (
@@ -51,6 +52,7 @@ export function ProductCard({ product }) {
           type="button"
           onClick={() => add(product)}
           aria-label={`Agregar ${product.name} al bolsito`}
+          data-cuby={EVENTS.addToBag}
           className="btn btn-sm !p-0 !w-10 !min-h-10 !h-10 !rounded-full"
         >
           <Plus size={20} strokeWidth={3} />

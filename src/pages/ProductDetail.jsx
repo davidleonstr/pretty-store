@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { useAsync } from '@/lib/useAsync';
@@ -8,12 +8,24 @@ import { useCart } from '@/lib/CartContext';
 import { Gallery } from '@/components/Photo';
 import { DetailSkeleton } from '@/components/Skeleton';
 import NotFound from './NotFound';
+import { useSeo, SITE_URL } from '@/seo/useSeo';
+import { itemMeta } from '@/seo/meta';
+import { slugify } from '@/lib/slug';
+import { media } from '@/lib/api';
+import { EVENTS, track } from '@/lib/analytics';
 
 export default function ProductDetail() {
   const { slug } = useParams();
   const { loading, data: p } = useAsync(() => getProduct(slug), [slug]);
   const { add } = useCart();
   const [qty, setQty] = useState(1);
+
+  // Al navegar entre fichas, `p` puede ser todavía la anterior durante un render.
+  const current = !loading && p?.slug === slugify(slug) ? p : null;
+  useSeo(current ? itemMeta('producto', current, SITE_URL, new URL(media('/'), window.location.origin).origin) : null);
+  useEffect(() => {
+    if (current?.soldOut) track(EVENTS.soldOut);
+  }, [current?.slug, current?.soldOut]);
 
   if (loading) return <DetailSkeleton />;
   if (!p) return <NotFound what="ese producto" back="/productos" />;
@@ -61,7 +73,7 @@ export default function ProductDetail() {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3">
-            <button type="button" className="btn btn-deep" disabled={p.soldOut} onClick={() => add(p, qty)}>
+            <button type="button" className="btn btn-deep" disabled={p.soldOut} data-cuby={EVENTS.addToBag} onClick={() => add(p, qty)}>
               <Plus size={20} /> {p.soldOut ? 'Agotado' : 'Agregar al bolsito'}
             </button>
             <Link to="/bolsito" className="btn btn-white">

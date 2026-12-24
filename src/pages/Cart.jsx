@@ -3,6 +3,8 @@ import { CalendarHeart, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { PRODUCT_ORDER_MIN_CENTS, usd } from '@/lib/money';
 import { Photo } from '@/components/Photo';
+import { useNoIndex } from '@/seo/useSeo';
+import { EVENTS, track } from '@/lib/analytics';
 
 export function MinMeter({ total }) {
   const pct = Math.min(100, (total / PRODUCT_ORDER_MIN_CENTS) * 100);
@@ -29,6 +31,7 @@ export function MinMeter({ total }) {
 export default function Cart() {
   const { items, total, setQty, remove, clear } = useCart();
   const ok = total >= PRODUCT_ORDER_MIN_CENTS;
+  useNoIndex('Tu bolsito');
 
   if (items.length === 0) {
     return (
@@ -86,7 +89,11 @@ export default function Cart() {
           to="/reservar/productos"
           className="btn btn-deep w-full"
           aria-disabled={!ok}
-          onClick={(e) => !ok && e.preventDefault()}
+          onClick={(e) => {
+            if (ok) return;
+            e.preventDefault();
+            track(EVENTS.belowMin);
+          }}
         >
           <CalendarHeart size={20} /> Reservar para retiro
         </Link>

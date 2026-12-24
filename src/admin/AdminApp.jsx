@@ -28,6 +28,7 @@ import Horas from './pages/Horas';
 import ImagesPage from './pages/Images';
 import Admins from './pages/Admins';
 import Account from './pages/Account';
+import { useNoIndex } from '@/seo/useSeo';
 
 const NAV = [
   { to: '/admin', label: 'Panel', icon: LayoutDashboard, end: true },
@@ -110,6 +111,7 @@ function Protected({ children }) {
 
 // Monta TODO el panel con una sola ruta:  <Route path="/admin/*" element={<AdminApp />} />
 export default function AdminApp() {
+  useNoIndex('Administración');
   return (
     <AuthProvider>
       <ToastProvider>

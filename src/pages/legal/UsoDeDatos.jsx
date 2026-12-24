@@ -9,6 +9,7 @@ export default function UsoDeDatos() {
           <li><b>Al reservar:</b> nombres, apellidos, número de celular, correo electrónico y la nota opcional que escribas.</li>
           <li><b>De tu reserva:</b> productos o cajita elegidos, total, lugar y hora de retiro, estado y fecha de creación.</li>
           <li><b>Técnicos:</b> tu dirección IP, usada de forma temporal para limitar abusos (por ejemplo, demasiados intentos seguidos).</li>
+          <li><b>De uso del sitio:</b> páginas visitadas, procedencia, tipo de dispositivo y clics, medidos sin cookies con Cuby Analytics.</li>
         </UL>
         <p>No pedimos datos de tarjetas ni de pago: el pago se hace en persona al retirar.</p>
       </Section>
@@ -23,7 +24,7 @@ export default function UsoDeDatos() {
       </Section>
       <Section title="3. Con quién los compartimos">
         <p>
-          Solo con el equipo de {LEGAL.store} que gestiona los pedidos y con los proveedores que alojan el sitio y su base de datos, únicamente para operarlo.
+          Solo con el equipo de {LEGAL.store} que gestiona los pedidos y con los proveedores que alojan el sitio y su base de datos, únicamente para operarlo. Los datos de uso del sitio los procesa Cuby, nuestro proveedor de analítica.
           También podríamos entregarlos si una autoridad competente lo exige por ley.
         </p>
       </Section>

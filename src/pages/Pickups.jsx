@@ -4,8 +4,10 @@ import { listPickups } from '@/lib/api';
 import { PickupMap } from '@/components/PickupMap';
 import { Skeleton } from '@/components/Skeleton';
 import { Empty, ErrorState } from './Boxes';
+import { usePageSeo } from '@/seo/useSeo';
 
 export default function Pickups() {
+  usePageSeo('/retiro');
   const { loading, data, error } = useAsync(() => listPickups(), []);
 
   return (

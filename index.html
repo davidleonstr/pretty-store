@@ -2,12 +2,35 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#FFD5E0" />
-    <meta name="description" content="Pretty Store: cajitas, regalos y detalles lindos para ellas." />
-    <title>Pretty Store</title>
+    <!--seo:start-->
+    <title>Pretty Store | Cajitas de regalo y detalles para ellas</title>
+    <meta name="description" content="Cajitas, regalos y detalles lindos para ellas en El Salvador. Reserva en línea sin pagar ahora y retira en el punto que elijas." />
+    <!--seo:end-->
+    <script>
+      (function () {
+        // 1) El código de reserva no debe quedar en la URL que ve la analítica.
+        var m = location.pathname.match(/^\/pedido\/([^/]+)\/?$/);
+        if (m) {
+          var codigo = m[1];
+          try { codigo = decodeURIComponent(codigo); } catch (e) {}
+          history.replaceState({ usr: { codigo: codigo }, key: 'default', idx: 0 }, '', '/pedido');
+        }
+        // 2) Cuby Analytics (sin cookies). No se carga en el panel de administración.
+        var id = '%VITE_CUBY_SITE_ID%';
+        if (!id || id.charAt(0) === '%' || /^\/admin(\/|$)/i.test(location.pathname)) return;
+        var s = document.createElement('script');
+        s.id = 'cuby-js';
+        s.defer = true;
+        s.src = 'https://analytics.cuby.site/c.js';
+        s.setAttribute('data-site', id);
+        document.head.appendChild(s);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -5,6 +5,7 @@ import { listBoxes, listProducts } from '@/lib/api';
 import { BoxCard, ProductCard } from '@/components/Cards';
 import { GridSkeleton } from '@/components/Skeleton';
 import { Empty, ErrorState } from './Boxes';
+import { usePageSeo } from '@/seo/useSeo';
 
 function SectionTitle({ children, to, cta }) {
   return (
@@ -26,6 +27,7 @@ const STEPS = [
 ];
 
 export default function Home() {
+  usePageSeo('/');
   const boxes = useAsync(() => listBoxes(), []);
   const products = useAsync(() => listProducts(), []);
 
@@ -83,7 +85,7 @@ export default function Home() {
 
       {/* Cajas destacadas */}
       <section aria-labelledby="cajas">
-        <SectionTitle to="/cajas" cta="Ver todas">
+        <SectionTitle to="/cajas" cta="Ver todas las cajitas">
           <span id="cajas">Cajitas favoritas</span>
         </SectionTitle>
         {boxes.loading ? (
@@ -103,7 +105,7 @@ export default function Home() {
 
       {/* Productos */}
       <section aria-labelledby="prods">
-        <SectionTitle to="/productos" cta="Ver todos">
+        <SectionTitle to="/productos" cta="Ver todos los productos">
           <span id="prods">Cositas sueltas</span>
         </SectionTitle>
         {products.loading ? (

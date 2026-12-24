@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { CalendarHeart, ChevronLeft, Clock, Loader2, MapPin, Pencil, Search, XCircle } from 'lucide-react';
 import { ApiError, cancelOrder, getOrder, listPickups, updateOrder } from '@/lib/api';
 import { useAsync } from '@/lib/useAsync';
 import { usd } from '@/lib/money';
+import { useNoIndex } from '@/seo/useSeo';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CODE_RE = /^PS-[A-Z0-9]{6}$/;
@@ -51,7 +52,7 @@ function FindOrder() {
     e.preventDefault();
     const code = normalizeCode(value);
     if (!CODE_RE.test(code)) return setError('El código tiene el formato PS-ABC123');
-    nav(`/pedido/${code}`);
+    nav('/pedido', { state: { codigo: code } });
   };
   return (
     <form onSubmit={submit} noValidate className="sketch p-6 sm:p-8 max-w-md mx-auto space-y-4">
@@ -410,9 +411,12 @@ function OrderView({ codigo }) {
   );
 }
 
-// Rutas sugeridas:  /pedido  (pide el código)  y  /pedido/:codigo
+// La URL es siempre /pedido: el código viaja en el estado del historial para que no llegue a la analítica.
 export default function ManageOrder() {
-  const { codigo } = useParams();
-  if (!codigo) return <FindOrder />;
-  return <OrderView codigo={normalizeCode(codigo)} key={codigo} />;
+  const { codigo: fromUrl } = useParams();
+  const { state } = useLocation();
+  useNoIndex('Mi reserva');
+  if (fromUrl) return <Navigate to="/pedido" replace state={{ codigo: fromUrl }} />;
+  if (!state?.codigo) return <FindOrder />;
+  return <OrderView codigo={normalizeCode(state.codigo)} key={state.codigo} />;
 }

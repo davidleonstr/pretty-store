@@ -1,4 +1,8 @@
+import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
+import { useSeo, SITE_URL } from '@/seo/useSeo';
+import { staticMeta } from '@/seo/meta';
+import { EVENTS, track } from '@/lib/analytics';
 import { PackageCheck } from 'lucide-react';
 import { useAsync } from '@/lib/useAsync';
 import { listProducts } from '@/lib/api';
@@ -11,6 +15,17 @@ import { PRODUCT_ORDER_MIN_CENTS, usd } from '@/lib/money';
 export default function Products() {
   const { texto = '' } = useParams();
   const { loading, data, error } = useAsync(() => listProducts({ q: texto }), [texto]);
+
+  useSeo(
+    texto
+      ? { ...staticMeta('/productos', SITE_URL), title: `Búsqueda: ${texto.replace(/-/g, ' ')} | Pretty Store`, noindex: true, jsonLd: [] }
+      : staticMeta('/productos', SITE_URL),
+  );
+  // Solo depende de `data`: así se evalúa cuando llega una respuesta nueva, no con la anterior.
+  useEffect(() => {
+    if (!loading && texto && data?.length === 0) track(EVENTS.noResults);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   return (
     <div className="space-y-6">

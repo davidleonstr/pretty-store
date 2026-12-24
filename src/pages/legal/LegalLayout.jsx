@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { usePageSeo } from '@/seo/useSeo';
 import { ChevronLeft } from 'lucide-react';
 
 export const LEGAL = {
   store: 'Pretty Store',
   email: 'pretty.store.sv.principal@gmail.com',
-  updated: '9 de octubre de 2026',
+  updated: '24 de diciembre de 2026',
 };
 
 const LINKS = [
@@ -26,6 +27,8 @@ export function Section({ title, children }) {
 export const UL = ({ children }) => <ul className="list-disc pl-6 space-y-1">{children}</ul>;
 
 export default function LegalLayout({ title, intro, children }) {
+  const { pathname } = useLocation();
+  usePageSeo(pathname.replace(/\/$/, ''));
   return (
     <article className="max-w-3xl mx-auto space-y-6">
       <Link to="/" className="inline-flex items-center gap-1 font-semibold underline decoration-wavy decoration-petal-400 underline-offset-4">
@@ -38,7 +41,7 @@ export default function LegalLayout({ title, intro, children }) {
       </header>
       <div className="sketch p-4 sm:p-6 space-y-6 leading-relaxed [&_a]:underline [&_a]:font-semibold">{children}</div>
       <nav aria-label="Otras políticas" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-        {LINKS.filter(([to]) => to !== (typeof window !== 'undefined' ? window.location.pathname : '')).map(([to, label]) => (
+        {LINKS.filter(([to]) => to !== pathname.replace(/\/$/, '')).map(([to, label]) => (
           <Link key={to} to={to} className="underline font-semibold">
             {label}
           </Link>

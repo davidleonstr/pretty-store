@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Gift, Heart, Home, MapPin, ShoppingBag, Sparkles, Instagram } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
+import { EVENTS } from '@/lib/analytics';
 
 const NAV = [
   { to: '/', label: 'Inicio', icon: Home, end: true },
@@ -116,6 +117,7 @@ export default function Layout() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
+            data-cuby={EVENTS.instagram}
             className="text-ink hover:text-petal-600 transition-colors"
           >
             <Instagram size={18} />
@@ -124,21 +126,21 @@ export default function Layout() {
 
         {/* Enlaces Legales y Políticas */}
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink/80">
-          <a href="/terminos-y-condiciones" className="hover:underline hover:text-petal-600">
+          <Link to="/terminos-y-condiciones" className="hover:underline hover:text-petal-600">
             Términos y Condiciones
-          </a>
+          </Link>
           <span>•</span>
-          <a href="/politica-de-datos" className="hover:underline hover:text-petal-600">
+          <Link to="/politica-de-datos" className="hover:underline hover:text-petal-600">
             Uso de Datos
-          </a>
+          </Link>
           <span>•</span>
-          <a href="/politica-de-cookies" className="hover:underline hover:text-petal-600">
+          <Link to="/politica-de-cookies" className="hover:underline hover:text-petal-600">
             Cookies
-          </a>
+          </Link>
           <span>•</span>
-          <a href="/almacenamiento" className="hover:underline hover:text-petal-600">
+          <Link to="/almacenamiento" className="hover:underline hover:text-petal-600">
             Almacenamiento Local
-          </a>
+          </Link>
         </nav>
 
         {/* Crédito */}

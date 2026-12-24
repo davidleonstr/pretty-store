@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, CalendarHeart, Gift } from 'lucide-react';
 import { useAsync } from '@/lib/useAsync';
@@ -6,10 +7,22 @@ import { usd } from '@/lib/money';
 import { Gallery, Photo } from '@/components/Photo';
 import { DetailSkeleton } from '@/components/Skeleton';
 import NotFound from './NotFound';
+import { useSeo, SITE_URL } from '@/seo/useSeo';
+import { itemMeta } from '@/seo/meta';
+import { slugify } from '@/lib/slug';
+import { media } from '@/lib/api';
+import { EVENTS, track } from '@/lib/analytics';
 
 export default function BoxDetail() {
   const { slug } = useParams();
   const { loading, data: box } = useAsync(() => getBox(slug), [slug]);
+
+  // Al navegar entre fichas, `box` puede ser todavía la anterior durante un render.
+  const current = !loading && box?.slug === slugify(slug) ? box : null;
+  useSeo(current ? itemMeta('caja', current, SITE_URL, new URL(media('/'), window.location.origin).origin) : null);
+  useEffect(() => {
+    if (current?.soldOut) track(EVENTS.soldOut);
+  }, [current?.slug, current?.soldOut]);
 
   if (loading) return <DetailSkeleton />;
   if (!box) return <NotFound what="esa cajita" back="/cajas" />;
@@ -49,7 +62,7 @@ export default function BoxDetail() {
                       {qty > 1 && `${qty}× `}
                       {product.name}
                     </span>
-                    <span className="text-sm opacity-70">ver</span>
+                    <span className="text-sm opacity-70" aria-hidden="true">ver</span>
                   </Link>
                 </li>
               ))}

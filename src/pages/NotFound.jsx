@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useNoIndex } from '@/seo/useSeo';
 
 export default function NotFound({ what = 'esa página', back = '/' }) {
+  useNoIndex('Página no encontrada');
   return (
     <div className="sketch p-8 text-center space-y-4 max-w-lg mx-auto">
       <p className="text-6xl" aria-hidden="true">🙈</p>
